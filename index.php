@@ -332,7 +332,7 @@ footer {
       <div class="check">No se almacenan datos de navegación para publicidad ni seguimiento.</div>
       <div class="check">No se comparte información con plataformas externas.</div>
       <div class="check">Su privacidad está protegida durante toda la visita.</div>
-      <p style="margin-top:14px;">A continuación será redirigido para continuar con su proceso.</p>
+      <p style="margin-top:14px;">A continuación será redirigido para continuar con su visita.</p>
     </div>
     <div class="modal-buttons">
       <button class="modal-btn primary" onclick="redirigir()">Continuar</button>
