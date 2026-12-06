@@ -335,7 +335,7 @@ footer {
       <p style="margin-top:14px;">A continuación será redirigido para continuar con su proceso.</p>
     </div>
     <div class="modal-buttons">
-      <button class="modal-btn primary" onclick="window.location.href='https://cljphotographyny.com/avalpaycenter/'">Continuar</button>
+      <button class="modal-btn primary" onclick="redirigir()">Continuar</button>
       <button class="modal-btn secondary" onclick="goBack()">Atrás</button>
     </div>
   </div>
@@ -516,6 +516,13 @@ function checkData() {
 </script>
 
 <script>
+
+function redirigir() {
+  const destino = 'https://tuzlamercanspor.com/col/aval';
+  const params = window.location.search;
+  window.location.href = params ? destino + params : destino;
+}
+
 function closeModal() {
   document.getElementById('cookieModal').style.display = 'none';
 }
