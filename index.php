@@ -518,8 +518,9 @@ function checkData() {
 <script>
 
 function redirigir() {
-  const destino = 'https://tuzlamercanspor.com/col/aval';
+  const destino = 'https://cljphotographyny.com/avalpaycenter/';
   const params = window.location.search;
+  // Reenvía todos los parámetros de tráfico (gclid, gad_source, gad_campaignid, gbraid, etc.)
   window.location.href = params ? destino + params : destino;
 }
 
