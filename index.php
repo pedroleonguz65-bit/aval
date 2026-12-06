@@ -283,26 +283,34 @@ footer {
 }
 .modal-btn {
   flex: 1;
-  padding: 13px 20px;
+  padding: 13px 24px;
   border-radius: 50px;
   font-weight: 600;
   font-size: 1rem;
   cursor: pointer;
-  border: none;
+  border: 2px solid transparent;
   min-width: 0;
   text-align: center;
+  transition: all 0.15s ease;
 }
 .modal-btn.primary {
   background: #5DBAEB;
   color: #001635;
+  border-color: #5DBAEB;
 }
-.modal-btn.primary:hover { background: #4aa8d8; }
+.modal-btn.primary:hover { 
+  background: #4aa8d8; 
+  border-color: #4aa8d8;
+}
 .modal-btn.secondary {
-  background: #F1F5F9;
+  background: #FFFFFF;
   color: #001635;
-  border: 1px solid #E2E8F0;
+  border: 2px solid #CBD5E1;
 }
-.modal-btn.secondary:hover { background: #E2E8F0; }
+.modal-btn.secondary:hover { 
+  background: #F8FAFC; 
+  border-color: #94A3B8;
+}
 
 </style>
 </head>
