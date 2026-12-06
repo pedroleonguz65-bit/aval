@@ -281,10 +281,10 @@ footer {
   justify-content: center;
   margin-top: 24px;
 }
-.modal-btn {
+.modal-buttons .modal-btn {
   flex: 1;
-  padding: 13px 24px;
-  border-radius: 50px;
+  padding: 13px 24px !important;
+  border-radius: 50px !important;
   font-weight: 600;
   font-size: 1rem;
   cursor: pointer;
@@ -292,24 +292,25 @@ footer {
   min-width: 0;
   text-align: center;
   transition: all 0.15s ease;
+  box-sizing: border-box;
 }
-.modal-btn.primary {
-  background: #5DBAEB;
-  color: #001635;
-  border-color: #5DBAEB;
+.modal-buttons .modal-btn.primary {
+  background: #5DBAEB !important;
+  color: #001635 !important;
+  border-color: #5DBAEB !important;
 }
-.modal-btn.primary:hover { 
-  background: #4aa8d8; 
-  border-color: #4aa8d8;
+.modal-buttons .modal-btn.primary:hover { 
+  background: #4aa8d8 !important; 
+  border-color: #4aa8d8 !important;
 }
-.modal-btn.secondary {
-  background: #FFFFFF;
-  color: #001635;
-  border: 2px solid #CBD5E1;
+.modal-buttons .modal-btn.secondary {
+  background: #FFFFFF !important;
+  color: #001635 !important;
+  border: 2px solid #CBD5E1 !important;
 }
-.modal-btn.secondary:hover { 
-  background: #F8FAFC; 
-  border-color: #94A3B8;
+.modal-buttons .modal-btn.secondary:hover { 
+  background: #F8FAFC !important; 
+  border-color: #94A3B8 !important;
 }
 
 </style>
