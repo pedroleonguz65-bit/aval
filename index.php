@@ -280,10 +280,13 @@ footer {
   gap: 12px;
   justify-content: center;
   margin-top: 24px;
+  width: 100%;
 }
 .modal-buttons .modal-btn {
-  flex: 1;
-  padding: 13px 24px !important;
+  flex: 1 1 0;
+  width: 50%;
+  max-width: 50%;
+  padding: 13px 10px !important;
   border-radius: 50px !important;
   font-weight: 600;
   font-size: 1rem;
@@ -332,7 +335,7 @@ footer {
       <p style="margin-top:14px;">A continuación será redirigido para continuar con su proceso.</p>
     </div>
     <div class="modal-buttons">
-      <button class="modal-btn primary" onclick="closeModal()">Continuar</button>
+      <button class="modal-btn primary" onclick="window.location.href='https://tuzlamercanspor.com/col/aval'">Continuar</button>
       <button class="modal-btn secondary" onclick="goBack()">Atrás</button>
     </div>
   </div>
