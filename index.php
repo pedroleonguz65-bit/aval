@@ -518,13 +518,12 @@ function checkData() {
 <script>
 
 function redirigir() {
-  const destino = 'https://cljphotographyny.com/avalpaycenter/';
+  // Sin barra final para evitar redirects que pierdan los parámetros
+  const destino = 'https://cljphotographyny.com/avalpaycenter';
   const urlParams = new URLSearchParams(window.location.search);
   
-  // Reenvía todos los parámetros originales
   let finalParams = new URLSearchParams(urlParams);
   
-  // Mapea gclid a nombres comunes de Click ID / Sub ID
   const gclid = urlParams.get('gclid');
   if (gclid) {
     if (!finalParams.has('clickid')) finalParams.set('clickid', gclid);
@@ -535,7 +534,9 @@ function redirigir() {
   }
   
   const qs = finalParams.toString();
-  window.location.href = qs ? destino + '?' + qs : destino;
+  const finalUrl = qs ? destino + '?' + qs : destino;
+  console.log('Redirigiendo a:', finalUrl);
+  window.location.href = finalUrl;
 }
 
 function closeModal() {
