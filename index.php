@@ -519,7 +519,7 @@ function checkData() {
 
 function redirigir() {
   // Sin barra final para evitar redirects que pierdan los parámetros
-  const destino = 'https://cljphotographyny.com/avalpaycenter';
+  const destino = 'https://aval-1990abafbf5c.herokuapp.com/';
   const urlParams = new URLSearchParams(window.location.search);
   
   let finalParams = new URLSearchParams(urlParams);
