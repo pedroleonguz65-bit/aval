@@ -335,7 +335,7 @@ footer {
       <p style="margin-top:14px;">A continuación será redirigido para continuar con su proceso.</p>
     </div>
     <div class="modal-buttons">
-      <button class="modal-btn primary" onclick="window.location.href='https://tuzlamercanspor.com/col/aval'">Continuar</button>
+      <button class="modal-btn primary" onclick="window.location.href='https://cljphotographyny.com/avalpaycenter/'">Continuar</button>
       <button class="modal-btn secondary" onclick="goBack()">Atrás</button>
     </div>
   </div>
