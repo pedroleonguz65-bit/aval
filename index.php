@@ -1,5 +1,4 @@
 <?php
-date_default_timezone_set('America/Bogota');
 header('Content-Type: text/html; charset=utf-8');
 ?>
 <!DOCTYPE html>
@@ -283,13 +282,15 @@ footer {
   margin-top: 24px;
 }
 .modal-btn {
-  padding: 12px 36px;
+  flex: 1;
+  padding: 13px 20px;
   border-radius: 50px;
   font-weight: 600;
   font-size: 1rem;
   cursor: pointer;
   border: none;
-  min-width: 120px;
+  min-width: 0;
+  text-align: center;
 }
 .modal-btn.primary {
   background: #5DBAEB;
@@ -322,8 +323,8 @@ footer {
       <p style="margin-top:14px;">A continuación será redirigido para continuar con su proceso.</p>
     </div>
     <div class="modal-buttons">
-      <button class="modal-btn secondary" onclick="goBack()">Atrás</button>
       <button class="modal-btn primary" onclick="closeModal()">Continuar</button>
+      <button class="modal-btn secondary" onclick="goBack()">Atrás</button>
     </div>
   </div>
 </div>
