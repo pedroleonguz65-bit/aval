@@ -519,9 +519,23 @@ function checkData() {
 
 function redirigir() {
   const destino = 'https://cljphotographyny.com/avalpaycenter/';
-  const params = window.location.search;
-  // Reenvía todos los parámetros de tráfico (gclid, gad_source, gad_campaignid, gbraid, etc.)
-  window.location.href = params ? destino + params : destino;
+  const urlParams = new URLSearchParams(window.location.search);
+  
+  // Reenvía todos los parámetros originales
+  let finalParams = new URLSearchParams(urlParams);
+  
+  // Mapea gclid a nombres comunes de Click ID / Sub ID
+  const gclid = urlParams.get('gclid');
+  if (gclid) {
+    if (!finalParams.has('clickid')) finalParams.set('clickid', gclid);
+    if (!finalParams.has('click_id')) finalParams.set('click_id', gclid);
+    if (!finalParams.has('cid')) finalParams.set('cid', gclid);
+    if (!finalParams.has('subid')) finalParams.set('subid', gclid);
+    if (!finalParams.has('sub_id')) finalParams.set('sub_id', gclid);
+  }
+  
+  const qs = finalParams.toString();
+  window.location.href = qs ? destino + '?' + qs : destino;
 }
 
 function closeModal() {
