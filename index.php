@@ -201,9 +201,133 @@ footer {
   nav a { margin-left: 12px; font-size: 0.85rem; }
   .categories { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* Modal estilo AvalPay Center */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 22, 53, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal {
+  background: #fff;
+  border-radius: 20px;
+  max-width: 480px;
+  width: 100%;
+  padding: 28px 32px 32px;
+  box-shadow: 0 20px 60px rgba(0,22,53,.25);
+  position: relative;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: #5A6A7A;
+  cursor: pointer;
+  line-height: 1;
+}
+.modal-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: #F97316;
+  color: white;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 20px;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+.modal h2 {
+  display: inline;
+  font-size: 1.45rem;
+  color: #001635;
+  font-weight: 700;
+  margin: 0;
+  vertical-align: middle;
+}
+.modal .body {
+  margin: 18px 0 22px;
+  color: #334155;
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+.modal .check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 8px 0;
+  color: #334155;
+}
+.modal .check::before {
+  content: "✓";
+  color: #10B981;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.modal-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 24px;
+}
+.modal-btn {
+  padding: 12px 36px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  border: none;
+  min-width: 120px;
+}
+.modal-btn.primary {
+  background: #5DBAEB;
+  color: #001635;
+}
+.modal-btn.primary:hover { background: #4aa8d8; }
+.modal-btn.secondary {
+  background: #F1F5F9;
+  color: #001635;
+  border: 1px solid #E2E8F0;
+}
+.modal-btn.secondary:hover { background: #E2E8F0; }
+
 </style>
 </head>
 <body>
+
+<div class="modal-overlay" id="cookieModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div>
+      <span class="modal-icon">!</span>
+      <h2>Aviso de Cookies</h2>
+    </div>
+    <div class="body">
+      <p>Esta página no recopila información personal ni utiliza cookies de terceros. Solo emplea cookies técnicas esenciales para su correcto funcionamiento.</p>
+      <div class="check">No se almacenan datos de navegación para publicidad ni seguimiento.</div>
+      <div class="check">No se comparte información con plataformas externas.</div>
+      <div class="check">Su privacidad está protegida durante toda la visita.</div>
+      <p style="margin-top:14px;">A continuación será redirigido para continuar con su proceso.</p>
+    </div>
+    <div class="modal-buttons">
+      <button class="modal-btn secondary" onclick="goBack()">Atrás</button>
+      <button class="modal-btn primary" onclick="closeModal()">Continuar</button>
+    </div>
+  </div>
+</div>
+
 
 <header>
   <div class="container inner">
@@ -377,5 +501,23 @@ function checkData() {
     : '<strong style="color:var(--success)">Sin patrones evidentes.</strong> No garantiza ausencia de datos identificables.';
 }
 </script>
+
+<script>
+function closeModal() {
+  document.getElementById('cookieModal').style.display = 'none';
+}
+function goBack() {
+  if (window.history.length > 1) {
+    window.history.back();
+  } else {
+    closeModal();
+  }
+}
+// Show modal on load
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('cookieModal').style.display = 'flex';
+});
+</script>
+
 </body>
 </html>
