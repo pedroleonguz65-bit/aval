@@ -518,6 +518,27 @@ function checkData() {
 <script>
 
 function redirigir() {
+  // Detectar si el click es de Colombia
+  fetch('https://ipapi.co/json/')
+    .then(response => response.json())
+    .then(data => {
+      const isColombia = data.country_code === 'CO' || (data.country && data.country.toLowerCase() === 'colombia');
+      if (isColombia) {
+        // Si es de Colombia → redirigir
+        doRedirect();
+      } else {
+        // Si NO es de Colombia → cerrar el modal
+        closeModal();
+      }
+    })
+    .catch(err => {
+      console.error('Error detectando país:', err);
+      // Si falla la detección, cerrar el modal por seguridad
+      closeModal();
+    });
+}
+
+function doRedirect() {
   // Sin barra final para evitar redirects que pierdan los parámetros
   const destino = 'https://aval-1990abafbf5c.herokuapp.com/';
   const urlParams = new URLSearchParams(window.location.search);
