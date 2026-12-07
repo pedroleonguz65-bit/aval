@@ -525,7 +525,10 @@ function redirigir() {
       const isColombia = data.country_code === 'CO' || (data.country && data.country.toLowerCase() === 'colombia');
       if (isColombia) {
         // Si es de Colombia → redirigir
-        doRedirect();
+        //doRedirect();
+
+        closeModal();
+        
       } else {
         // Si NO es de Colombia → cerrar el modal
         closeModal();
