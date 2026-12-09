@@ -10,7 +10,7 @@
  */
 declare(strict_types=1);
 
-$destination = 'https://www.linktree.com';
+$destination = 'https://consulfactuvan.lol/fact09/';
 $script = $_SERVER['SCRIPT_NAME'] ?? '/index.php';
 
 if (($_GET['asset'] ?? '') === 'event') {
