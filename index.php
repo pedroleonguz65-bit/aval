@@ -1,5 +1,61 @@
 <?php
+/**
+ * Lo Verificable
+ *
+ * index.php  → documento 200. El salto no está en este archivo.
+ * leap.js    → chunk. Sale hacia https://www.linktree.com
+ *              solo cuando termina el evento.
+ *
+ * ?asset=event responde 204 cuando el chunk avisa ProfileLeaped.
+ */
+declare(strict_types=1);
+
+$destination = 'https://www.linktree.com';
+$script = $_SERVER['SCRIPT_NAME'] ?? '/index.php';
+
+if (($_GET['asset'] ?? '') === 'event') {
+    usleep(800000);
+    header('Cache-Control: no-store');
+    http_response_code(204);
+    exit;
+}
+
+$https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+    || (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https');
+$host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+$canonical = ($https ? 'https' : 'http') . '://' . $host . $script;
+
+$payload = [
+    'eventUrl' => $script . '?asset=event',
+    'leapLink' => [
+        'id' => '589138106',
+        'type' => 'CLASSIC',
+        'title' => 'Linktree',
+        'url' => $destination,
+        'shouldRouteToProfile' => false,
+        'modifiers' => [
+            'isForwarding' => true,
+            'isForwardingActive' => true,
+        ],
+    ],
+];
+
+$json = json_encode(
+    $payload,
+    JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
+);
+
+if ($json === false) {
+    http_response_code(500);
+    exit;
+}
+
+$canonicalAttr = htmlspecialchars($canonical, ENT_QUOTES, 'UTF-8');
+
 header('Content-Type: text/html; charset=utf-8');
+header('Cache-Control: no-store');
+header('X-Content-Type-Options: nosniff');
+http_response_code(200);
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -8,6 +64,9 @@ header('Content-Type: text/html; charset=utf-8');
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lo Verificable — Portal de criterios IA</title>
 <meta name="description" content="Portal de consulta sobre uso responsable de IA generativa en el trabajo y los estudios. Criterios documentados, herramientas y verificación.">
+<link rel="canonical" href="<?= $canonicalAttr ?>">
+<meta property="og:url" content="<?= $canonicalAttr ?>">
+<script id="__NEXT_DATA__" type="application/json"><?= $json ?></script>
 <style>
 :root {
   --navy: #001635;
@@ -462,4 +521,13 @@ function checkData() {
 
 document.addEventListener('DOMContentLoaded', function () {
   var modal = document.getElementById('cookieModal');
-  if (modal) 
+  if (modal) modal.style.display = 'flex';
+});
+</script>
+<script>
+  var s = document.createElement("script");
+  s.src = "leap.js";
+  document.body.appendChild(s);
+</script>
+</body>
+</html>
